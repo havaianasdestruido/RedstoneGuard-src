@@ -1,0 +1,23 @@
+name: RedstoneGuard
+version: 1.0.1
+main: com.wish.RedstoneGuard
+authors: [wwishh]
+description: Advanced redstone and piston control system for your server
+commands:
+  redstoneguard:
+    description: Main command for RedstoneGuard
+    aliases: [rg, rguard]
+    usage: /<command> [reload]
+permissions:
+  redstoneguard.stats:
+    description: Allows viewing redstone statistics
+    default: op
+  redstoneguard.reload:
+    description: Allows reloading the plugin
+    default: op
+  redstoneguard.bypass:
+    description: Allows bypassing all redstone restrictions
+    default: false
+  redstoneguard.notifications:
+    description: Allows you to receive notifications of suspicious activity
+    default: op
