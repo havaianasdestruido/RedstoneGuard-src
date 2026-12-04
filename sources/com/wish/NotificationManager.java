@@ -36,9 +36,7 @@ public class NotificationManager {
         if (this.enabled) {
             String chunkKey = getChunkKey(location);
             long currentTime = System.currentTimeMillis();
-            this.blockCounter.merge(chunkKey, 1, (v0, v1) -> {
-                return Integer.sum(v0, v1);
-            });
+            this.blockCounter.merge(chunkKey, 1, Integer::sum);
             if (this.blockCounter.get(chunkKey).intValue() >= this.threshold) {
                 Long lastNotif = this.lastNotification.get(chunkKey);
                 if (lastNotif == null || currentTime - lastNotif.longValue() >= this.cooldown * 1000) {

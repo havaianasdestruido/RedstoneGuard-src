@@ -1,11 +1,14 @@
 package com.wish;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import org.bukkit.Chunk;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.configuration.Configuration;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 /* loaded from: RedstoneGuard-1.0.1.jar:com/wish/RedstoneBlocker.class */
@@ -33,23 +36,56 @@ public class RedstoneBlocker {
         return this.cache.getStats();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x01f0 A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0205 A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x021a A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x022f A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0244 A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0259 A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x026e A[Catch: IllegalArgumentException -> 0x0283, TryCatch #0 {IllegalArgumentException -> 0x0283, blocks: (B:6:0x0107, B:7:0x0113, B:8:0x0154, B:11:0x0164, B:14:0x0174, B:17:0x0184, B:20:0x0194, B:23:0x01a4, B:26:0x01b4, B:30:0x01c4, B:31:0x01f0, B:32:0x0205, B:33:0x021a, B:34:0x022f, B:35:0x0244, B:36:0x0259, B:37:0x026e), top: B:42:0x0107 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public RedstoneBlocker(com.wish.RedstoneGuard r7) {
-        /*
-            Method dump skipped, instructions count: 649
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.wish.RedstoneBlocker.<init>(com.wish.RedstoneGuard):void");
+    /* Reconstructed by hand from the original bytecode in resources/com/wish/RedstoneBlocker.class
+       (the decompiler failed on this method). See FIXLOG.md for the bytecode evidence. */
+    public RedstoneBlocker(com.wish.RedstoneGuard redstoneGuard) {
+        Configuration config = redstoneGuard.getConfig();
+        this.globalThreshold = config.getInt("blocks.threshold.GLOBAL", 3);
+        this.effectName = config.getString("block_effect");
+        this.blockPeriod = config.getInt("block_period", 3000);
+        this.effectData = config.getInt("block_effect_data");
+        this.chunkBlockThreshold = config.getInt("chunks.threshold", 1024);
+        this.blockIdFormat = config.getString("tracking.block_id_format", "%x%/%y%/%z%");
+        this.chunkIdFormat = config.getString("tracking.chunk_id_format", "%x%/%z%");
+        this.effectOffsetX = config.getDouble("effects.offset.x", 0.5D);
+        this.effectOffsetY = config.getDouble("effects.offset.y", 0.0D);
+        this.effectOffsetZ = config.getDouble("effects.offset.z", 0.5D);
+        this.cache = new RedstoneCache(config);
+        this.notificationManager = new NotificationManager(redstoneGuard);
+        ConfigurationSection thresholdSection = config.getConfigurationSection("blocks.threshold");
+        try {
+            Iterator<String> iterator = thresholdSection.getKeys(false).iterator();
+            while (iterator.hasNext()) {
+                String key = (String) iterator.next();
+                int value = thresholdSection.getInt(key);
+                switch (key) {
+                    case "REDSTONE_WIRE":
+                        this.thresholds.put(MaterialHelper.REDSTONE_WIRE, Integer.valueOf(value));
+                        break;
+                    case "REDSTONE_TORCH":
+                        this.thresholds.put(MaterialHelper.REDSTONE_TORCH, Integer.valueOf(value));
+                        break;
+                    case "REDSTONE_BLOCK":
+                        this.thresholds.put(MaterialHelper.REDSTONE_BLOCK, Integer.valueOf(value));
+                        break;
+                    case "REPEATER":
+                        this.thresholds.put(MaterialHelper.REPEATER, Integer.valueOf(value));
+                        break;
+                    case "COMPARATOR":
+                        this.thresholds.put(MaterialHelper.COMPARATOR, Integer.valueOf(value));
+                        break;
+                    case "DISPENSER":
+                        this.thresholds.put(MaterialHelper.DISPENSER, Integer.valueOf(value));
+                        break;
+                    case "DROPPER":
+                        this.thresholds.put(MaterialHelper.DROPPER, Integer.valueOf(value));
+                        break;
+                    default:
+                        break;
+                }
+            }
+        } catch (IllegalArgumentException e) {
+        }
     }
 
     private int getThreshold(Material type) {
